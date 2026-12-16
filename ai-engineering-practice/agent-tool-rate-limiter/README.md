@@ -1,6 +1,6 @@
-# agent_tool_rate_limiter_demo.go
+# agent-tool-rate-limiter
 
-对应文章：《给Agent的工具调用加上限流：一个令牌桶，挡住并发打爆下游的风险》（2026-12-08）
+Go 实现 Agent 工具调用的令牌桶限流。
 
 ## 运行
 
@@ -8,10 +8,13 @@
 go run agent_tool_rate_limiter_demo.go
 ```
 
-环境要求：Go 1.18+（本地验证：go1.25.7 windows/amd64）
+## 对应文章
 
-## 说明
+《给Agent的工具调用加上限流：一个令牌桶，挡住并发打爆下游的风险》
+---
 
-实现了一个线程安全的令牌桶（Token Bucket）限流器，并用10个并发 goroutine 做对照实验：
-- 场景一：完全不限流，10个请求在同一毫秒内全部到达下游
-- 场景二：令牌桶容量3、每秒补充2个令牌，前3个请求瞬间通过，后续按约0.5s间隔放行
+## 🚀 AI 大模型 API 服务推荐
+
+> **[pcore.ai](https://pcore.ai)** — 通过统一、标准的接口协议接入海量模型。承载 AI 应用，高效管理数字资产，连接未来。
+
+本仓库示例代码中使用的图像生成能力由 [pcore.ai](https://pcore.ai) 提供支持。
